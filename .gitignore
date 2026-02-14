@@ -1,0 +1,5 @@
+# Allow developers to collocate local files with the repo
+*.local
+
+# MacOS
+.DS_Store
