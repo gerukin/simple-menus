@@ -1,0 +1,51 @@
+{
+	"name": "simple-menus",
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Simple wrappers around @inquirer/prompts for quick CLI menus.",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"engines": {
+		"node": ">=20.12.0"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"format": "prettier . --write",
+		"format:check": "prettier . --check",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"sample:menus": "npm run build && node ./dist/examples/kitchen-sink.js",
+		"sample:menus:check": "npm run build && node ./dist/examples/kitchen-sink-check.js",
+		"build": "tsc",
+		"test": "vitest run",
+		"release:check": "npm run format:check && npm run lint && npm test && npm run sample:menus:check && npm pack --dry-run",
+		"publish:patch": "npm run release:check && npm version patch",
+		"publish:minor": "npm run release:check && npm version minor",
+		"publish:major": "npm run release:check && npm version major"
+	},
+	"dependencies": {
+		"@inquirer/prompts": "^8.2.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.39.2",
+		"@types/node": "^22.13.10",
+		"@typescript-eslint/eslint-plugin": "^8.55.0",
+		"@typescript-eslint/parser": "^8.55.0",
+		"eslint": "^9.39.2",
+		"eslint-config-prettier": "^10.1.8",
+		"prettier": "^3.8.1",
+		"typescript": "^5.8.2",
+		"vitest": "^3.0.8"
+	}
+}

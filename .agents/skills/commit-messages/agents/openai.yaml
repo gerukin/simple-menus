@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit Messages"
+  short_description: "Write commit messages that match repo rules"
+  default_prompt: "Use $commit-messages to draft a concise commit message for these changes."

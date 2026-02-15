@@ -1,5 +1,8 @@
 # Allow developers to collocate local files with the repo
 *.local
 
+# Dependencies
+node_modules
+
 # MacOS
 .DS_Store
