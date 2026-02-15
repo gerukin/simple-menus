@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-02-15
+
 ### Added
 
 - Contributor kitchen sink browser (`npm run sample:menus`) to visually inspect all menu option combinations.
@@ -42,5 +44,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Vitest test suite for wrapper behavior and menu loop semantics.
 - README documentation optimized for quick human and AI consumption.
 
-[Unreleased]: https://github.com/gerukin/simple-menus/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/gerukin/simple-menus/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/gerukin/simple-menus/releases/tag/v0.2.0
 [0.1.0]: https://github.com/gerukin/simple-menus/releases/tag/v0.1.0
