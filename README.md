@@ -9,7 +9,7 @@ Contributor docs live in [`CONTRIBUTORS.md`](./CONTRIBUTORS.md).
 Install from GitHub using a semver tag range:
 
 ```sh
-npm install github:gerukin/simple-menus#semver:^0.1.0
+npm install github:gerukin/simple-menus#semver:^0.2.0
 ```
 
 Or in `package.json`:
@@ -17,7 +17,7 @@ Or in `package.json`:
 ```json
 {
 	"dependencies": {
-		"simple-menus": "github:gerukin/simple-menus#semver:^0.1.0"
+		"simple-menus": "github:gerukin/simple-menus#semver:^0.2.0"
 	}
 }
 ```

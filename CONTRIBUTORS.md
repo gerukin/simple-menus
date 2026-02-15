@@ -53,6 +53,15 @@ Release checks:
 npm run release:check
 ```
 
+Preflight before version bump:
+
+```sh
+git status --short --branch
+```
+
+- `npm version` requires a clean working tree.
+- If npm cache ownership on your machine is unreliable, use `NPM_CONFIG_CACHE=/tmp/.npm-cache` for release commands.
+
 If `release:check` or manual kitchen sink review finds issues:
 
 1. Fix the issues.
@@ -63,15 +72,21 @@ If `release:check` or manual kitchen sink review finds issues:
 Release commands:
 
 ```sh
+git status --short --branch
+# optional: export NPM_CONFIG_CACHE=/tmp/.npm-cache
 npm run release:check
 npm run sample:menus
 # update CHANGELOG.md
-npm version patch   # or minor / major
+npm version patch -m "chore(release): %s"   # or minor / major
 git push
 git push --tags
 ```
 
-Do not combine bugfix/docfix/sample updates with the version bump commit.
+Notes:
+
+- Keep fix/doc/sample commits separate from the version bump commit.
+- `npm version` creates the release commit and tag automatically; do not create a duplicate manual tag in normal flow.
+- If `npm version` fails after mutating version files, commit `package.json` + `package-lock.json` manually and create the matching tag manually.
 
 ## Documentation Sync Policy
 

@@ -14,6 +14,7 @@ Produce a release-ready state where:
 - docs are updated for any changed behavior/API
 - quality gates pass (`release:check`)
 - version bump and tag strategy are clear and consistent
+- version bump commit and tag are created via `npm version` (single source of truth)
 - release fixes and version bump are committed separately
 
 ## Workflow
@@ -83,11 +84,32 @@ Check docs that users and contributors rely on:
 
 When APIs change, ensure examples and type references are updated in the same change.
 
-### 5) Run quality gates (exact commands)
+### 5) Release preflight (mandatory)
+
+Before running release checks or bumping:
+
+1. Confirm working tree status.
+2. Ensure no unrelated unstaged/staged changes exist.
+3. If npm cache permission issues are known on this machine, use temporary cache override for all release commands.
+
+Commands:
+
+```sh
+git status --short --branch
+# optional, recommended when npm cache ownership is unreliable:
+export NPM_CONFIG_CACHE=/tmp/.npm-cache
+```
+
+Rules:
+- `npm version` requires a clean working tree.
+- Commit changelog/release-doc updates first, then run `npm version`.
+- Do not hand-edit `package.json` version before `npm version`.
+
+### 6) Run quality gates (exact commands)
 
 Run this exact sequence:
-1. `npm run release:check`
-2. `npm run sample:menus` (manual visual inspection; spot-check multiple scenarios)
+1. `npm run release:check` (or `NPM_CONFIG_CACHE=/tmp/.npm-cache npm run release:check`)
+2. `npm run sample:menus` (or `NPM_CONFIG_CACHE=/tmp/.npm-cache npm run sample:menus`) for manual visual inspection and spot-checks
 
 If any command fails:
 - stop release recommendation
@@ -101,7 +123,7 @@ If any command fails:
 - build output generation
 - package dry-run validation
 
-### 6) Fix-first commit policy (mandatory)
+### 7) Fix-first commit policy (mandatory)
 
 If any issue is found in docs, lint, tests, kitchen sink, build, or packaging:
 - fix it first
@@ -111,11 +133,33 @@ If any issue is found in docs, lint, tests, kitchen sink, build, or packaging:
 - ensure `README.md`, `CONTRIBUTORS.md`, `AGENTS.md`, and `CHANGELOG.md` are all updated as needed
 
 Only when checks are green:
+- ensure working tree is clean
 - proceed with version bump
-- ensure version bump commit is separate from fix commits
 - do not combine bugfix/docfix/sample fixes with the version bump commit
 
-### 7) Final release readiness report
+### 8) Perform version bump and tag
+
+Use `npm version` as the only mechanism for release commit + tag creation:
+
+```sh
+npm version patch -m "chore(release): %s"   # or minor / major
+```
+
+This creates:
+- version file changes (`package.json`, `package-lock.json`)
+- a release commit
+- a matching git tag
+
+Do not create a second manual tag unless recovering from a failed/partial run.
+
+Recovery guidance if `npm version` fails after mutating files:
+1. Inspect status (`git status --short`).
+2. Confirm version fields and lockfile updates are consistent.
+3. Re-run quality gates if needed.
+4. Commit version files manually with `chore(release): X.Y.Z`.
+5. Create tag manually: `git tag -a vX.Y.Z -m "vX.Y.Z"`.
+
+### 9) Final release readiness report
 
 Provide:
 - release status (`ready` / `not ready`)
@@ -128,10 +172,12 @@ Provide:
 Release commands template:
 
 ```sh
+git status --short --branch
+# optional: export NPM_CONFIG_CACHE=/tmp/.npm-cache
 npm run release:check
 npm run sample:menus
 # update CHANGELOG.md
-npm version patch   # or minor / major
+npm version patch -m "chore(release): %s"   # or minor / major
 git push
 git push --tags
 ```

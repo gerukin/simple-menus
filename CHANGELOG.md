@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Release prep guidance now requires clean-tree preflight before `npm version`, recommends temporary npm cache override when needed, and standardizes `npm version ... -m "chore(release): %s"` as the commit+tag path.
+
 ## [0.2.0] - 2026-02-15
 
 ### Added
